@@ -41,7 +41,7 @@ function StatCard({ title, value, subtitle, icon: Icon, alert }) {
   );
 }
 
-export default function StudentDashboard({ data }) {
+export default function StudentDashboard({ data, onOpenJavaLab }) {
   const { profile, stats, performanceChart, upcomingClasses, upcomingAssignments, announcements } = data;
   const lowAttendance = stats.attendancePercentage < 75;
 
@@ -58,12 +58,22 @@ export default function StudentDashboard({ data }) {
             USN: <span className="font-mono font-semibold text-white">{profile.usn}</span> &bull; Academic Year {profile.academicYear}
           </p>
         </div>
-        {lowAttendance && (
-          <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-500/20 border border-red-400/40 text-red-100 text-xs font-medium">
-            <AlertTriangle className="w-4 h-4 shrink-0" />
-            Attendance below 75% threshold
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {lowAttendance && (
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-red-500/20 border border-red-400/40 text-red-100 text-xs font-medium">
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+              Attendance below 75% threshold
+            </div>
+          )}
+          {onOpenJavaLab && (
+            <button
+              onClick={onOpenJavaLab}
+              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+            >
+              Open Java Lab Hub (1BAIL306) &rarr;
+            </button>
+          )}
+        </div>
       </div>
 
       {/* KPI Cards */}

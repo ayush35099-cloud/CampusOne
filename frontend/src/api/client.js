@@ -194,3 +194,10 @@ export const updateAnnouncement = (id, payload) =>
   apiFetch(`/api/announcements/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
 export const deleteAnnouncement = (id) =>
   apiFetch(`/api/announcements/${id}`, { method: 'DELETE' });
+
+// Java Lab Hub APIs (Phase 3)
+export const fetchJavaLabExperiments = () => apiFetch('/api/javalab/experiments');
+export const toggleJavaLabExperiment = (number) =>
+  apiFetch(`/api/javalab/experiments/${number}/toggle`, { method: 'POST' });
+export const fetchJavaLabAggregateProgress = () => apiFetch('/api/javalab/progress/aggregate');
+export const runStreamsErpDemo = () => apiFetch('/api/javalab/streams-erp-demo');

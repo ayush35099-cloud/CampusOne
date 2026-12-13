@@ -22,17 +22,20 @@ public class StudentController {
     private final AttendanceRepository attendanceRepo;
     private final MarkRepository markRepo;
     private final AssignmentSubmissionRepository submissionRepo;
+    private final JavaLabProgressRepository labProgressRepo;
     private final PasswordEncoder passwordEncoder;
 
     public StudentController(StudentRepository studentRepo, UserRepository userRepo, DepartmentRepository deptRepo,
                              AttendanceRepository attendanceRepo, MarkRepository markRepo,
-                             AssignmentSubmissionRepository submissionRepo, PasswordEncoder passwordEncoder) {
+                             AssignmentSubmissionRepository submissionRepo, JavaLabProgressRepository labProgressRepo,
+                             PasswordEncoder passwordEncoder) {
         this.studentRepo = studentRepo;
         this.userRepo = userRepo;
         this.deptRepo = deptRepo;
         this.attendanceRepo = attendanceRepo;
         this.markRepo = markRepo;
         this.submissionRepo = submissionRepo;
+        this.labProgressRepo = labProgressRepo;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -161,6 +164,7 @@ public class StudentController {
         Student student = studentRepo.findById(id)
                 .orElseThrow(() -> new NoSuchElementException("Student not found"));
         User user = student.getUser();
+        labProgressRepo.deleteByStudentId(id);
         submissionRepo.deleteByStudentId(id);
         attendanceRepo.deleteByStudentId(id);
         markRepo.deleteByStudentId(id);

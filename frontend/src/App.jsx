@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { Loader2, AlertCircle, ArrowLeft, Code2 } from 'lucide-react';
+import { Loader2, AlertCircle } from 'lucide-react';
 import LoginPage from './components/LoginPage';
 import Layout from './components/Layout';
 import Toast from './components/Toast';
@@ -15,6 +15,7 @@ import MarksPage from './components/erp/MarksPage';
 import TimetablePage from './components/erp/TimetablePage';
 import AssignmentsPage from './components/erp/AssignmentsPage';
 import AnnouncementsPage from './components/erp/AnnouncementsPage';
+import JavaLabHubPage from './components/lab/JavaLabHubPage';
 import {
   getStoredUser,
   getStoredToken,
@@ -110,26 +111,7 @@ export default function App() {
       return <AnnouncementsPage user={user} showToast={showToast} />;
     }
     if (activeTab === 'javalab') {
-      return (
-        <div className="bg-white rounded-xl border border-slate-200 p-8 text-center max-w-xl mx-auto mt-6">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
-            <Code2 className="w-6 h-6" />
-          </div>
-          <h2 className="mt-4 text-lg font-semibold text-slate-900">
-            Java Lab Hub (1BAIL306)
-          </h2>
-          <p className="mt-2 text-sm text-slate-600">
-            All 12 interactive Java Programming Lab experiments (Classes, Polymorphism, Exceptions, Streams, Multithreading, Swing, TCP Sockets, JDBC, and Servlets) will be implemented in the next phase.
-          </p>
-          <button
-            onClick={() => setActiveTab('dashboard')}
-            className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-forest-900 text-white text-sm font-medium rounded-lg hover:bg-forest-800"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Return to Dashboard
-          </button>
-        </div>
-      );
+      return <JavaLabHubPage user={user} showToast={showToast} />;
     }
 
     if (loading && !dashboardData) {
@@ -159,7 +141,7 @@ export default function App() {
 
     if (!dashboardData) return null;
 
-    if (user.role === 'STUDENT') return <StudentDashboard data={dashboardData} />;
+    if (user.role === 'STUDENT') return <StudentDashboard data={dashboardData} onOpenJavaLab={() => setActiveTab('javalab')} />;
     if (user.role === 'FACULTY') return <FacultyDashboard data={dashboardData} />;
     if (user.role === 'ADMIN') return <AdminDashboard data={dashboardData} />;
     return null;
