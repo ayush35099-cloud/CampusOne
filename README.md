@@ -2,7 +2,7 @@
 
 **Course Code:** 1BAIL306 — OOPs with Java Programming (2025 Scheme, Semester III)  
 **Repository:** https://github.com/ayush35099-cloud/CampusOne  
-**Current Status:** Phase 1, Phase 2, and Phase 3 Complete
+**Current Status:** Phase 1, Phase 2, Phase 3, and Phase 4 Complete
 
 CampusOne is a full-stack College ERP and integrated Java Programming Lab learning platform built with **Java 21**, **Spring Boot 3.4.1**, **H2 Embedded Database**, and **React 18 + Vite 6 + Tailwind CSS 3**.
 
@@ -200,9 +200,25 @@ Log in as a student (`student1` / `student123`) and click **Java Lab Hub** in th
 
 ---
 
+## Phase 4: Integration, Security & Quality Assurance
+
+- **Security Hardening:**
+  - `JwtAuthFilter` validates every token against `TokenRevocationService` and `CampusUserDetailsService.loadUserByUsername()` (verifying the user is active/enabled).
+  - `POST /api/auth/logout` revokes the presented Bearer JWT in `TokenRevocationService` until its expiration, returning `401 Unauthorized` on subsequent reuse. *(Note: revocation state is in-memory for the current JVM process.)*
+  - `SecurityConfig` configures an explicit `AuthenticationEntryPoint` so missing, invalid, or expired tokens return `401 Unauthorized` (instead of `403`).
+- **End-to-End Integration Improvements:**
+  - Added authenticated assignment file download (`downloadSubmissionFile`) in `AssignmentsPage.jsx`.
+  - Added `LabProgressPage.jsx` (`GET /api/javalab/progress/aggregate`) for Faculty and Admin to monitor cohort Java Lab completion.
+- **Offline Verification:**
+  - Confirmed zero runtime external CDNs/fonts, local H2 persistence across full JVM restarts, and offline Maven test execution (`mvnw.cmd test -o`).
+  - Desktop Swing (Exp 9) and Tomcat Servlet deployment (Exp 12) require a local desktop JDK / Tomcat 10+ environment; PWA installability and service worker caching remain scheduled for Phase 5.
+- **Phase 4 Tests (`CampusOnePhase4Test`):** 4 JUnit 5 tests covering 401 on missing/bad/expired tokens, JWT logout revocation, faculty subject ownership enforcement, and assignment file upload/download/evaluation isolation.
+
+---
+
 ## Running Tests & Production Build
 
-- **Backend JUnit 5 Suite (Offline, 11 tests total across Phases 1–3):**
+- **Backend JUnit 5 Suite (Offline, 15 tests total across Phases 1–4):**
   ```cmd
   cd C:\Users\ayush\.gemini\antigravity\scratch\campusone\backend
   set JAVA_HOME=C:\Program Files\Java\jdk-21.0.13.1

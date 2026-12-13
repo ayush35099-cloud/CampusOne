@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { BookOpen, Plus, Trash2, Upload, CheckCircle2, FileText, X, Loader2 } from 'lucide-react';
+import { Plus, Trash2, Upload, CheckCircle2, FileText, X, Loader2, Download } from 'lucide-react';
 import {
   fetchAssignments,
   createAssignment,
@@ -7,6 +7,7 @@ import {
   submitAssignment,
   fetchAssignmentSubmissions,
   evaluateSubmission,
+  downloadSubmissionFile,
   fetchFaculty,
   fetchSubjects,
 } from '../../api/client';
@@ -335,7 +336,20 @@ export default function AssignmentsPage({ user, showToast }) {
                       <span className="text-xs font-semibold px-2 py-0.5 rounded bg-white border border-slate-200">{s.status}</span>
                     </div>
                     {s.submissionText && <p className="text-sm text-slate-700 bg-white p-2.5 rounded border border-slate-200">{s.submissionText}</p>}
-                    {s.fileName && <div className="text-xs text-emerald-800 font-medium">Attached: {s.fileName}</div>}
+                    {s.fileName && (
+                      <div className="flex items-center justify-between gap-2 text-xs text-emerald-800 font-medium">
+                        <span>Attached: {s.fileName}</span>
+                        {s.hasFile && (
+                          <button
+                            type="button"
+                            onClick={() => downloadSubmissionFile(s.id, s.fileName).catch((err) => showToast(err.message, 'error'))}
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+                          >
+                            <Download className="w-3 h-3" /> Download
+                          </button>
+                        )}
+                      </div>
+                    )}
                     <div className="flex flex-col sm:flex-row gap-2 pt-1">
                       <input
                         type="number"

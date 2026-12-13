@@ -33,6 +33,7 @@ const NAV_BY_ROLE = {
     { id: 'assignments', label: 'Assignments', icon: BookOpen },
     { id: 'timetable', label: 'My Timetable', icon: Clock },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
+    { id: 'lab-progress', label: 'Java Lab Progress', icon: Code2 },
   ],
   ADMIN: [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -41,6 +42,7 @@ const NAV_BY_ROLE = {
     { id: 'academics', label: 'Subjects & Depts', icon: BookOpen },
     { id: 'timetable', label: 'Timetable', icon: Clock },
     { id: 'announcements', label: 'Announcements', icon: Megaphone },
+    { id: 'lab-progress', label: 'Java Lab Progress', icon: Code2 },
   ],
 };
 

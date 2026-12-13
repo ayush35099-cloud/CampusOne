@@ -16,6 +16,7 @@ import TimetablePage from './components/erp/TimetablePage';
 import AssignmentsPage from './components/erp/AssignmentsPage';
 import AnnouncementsPage from './components/erp/AnnouncementsPage';
 import JavaLabHubPage from './components/lab/JavaLabHubPage';
+import LabProgressPage from './components/lab/LabProgressPage';
 import {
   getStoredUser,
   getStoredToken,
@@ -112,6 +113,9 @@ export default function App() {
     }
     if (activeTab === 'javalab') {
       return <JavaLabHubPage user={user} showToast={showToast} />;
+    }
+    if (activeTab === 'lab-progress' && (user.role === 'FACULTY' || user.role === 'ADMIN')) {
+      return <LabProgressPage showToast={showToast} />;
     }
 
     if (loading && !dashboardData) {

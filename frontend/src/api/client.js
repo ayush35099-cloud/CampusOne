@@ -184,6 +184,20 @@ export const evaluateSubmission = (submissionId, payload) =>
     method: 'POST',
     body: JSON.stringify(payload),
   });
+export const downloadSubmissionFile = async (submissionId, fileName) => {
+  const token = getStoredToken();
+  const res = await fetch(`/api/assignments/submissions/${submissionId}/file`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : {},
+  });
+  if (!res.ok) throw new Error(`Download failed (${res.status})`);
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName || 'submission-file';
+  a.click();
+  URL.revokeObjectURL(url);
+};
 
 // Announcement APIs
 export const fetchAnnouncements = (category = 'ALL') =>

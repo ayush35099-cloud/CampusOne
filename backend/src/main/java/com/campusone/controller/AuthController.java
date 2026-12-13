@@ -3,6 +3,9 @@ package com.campusone.controller;
 import com.campusone.model.User;
 import com.campusone.repository.UserRepository;
 import com.campusone.security.JwtService;
+import com.campusone.security.TokenRevocationService;
+import io.jsonwebtoken.Claims;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -18,11 +21,14 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final TokenRevocationService revocationService;
 
-    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
+    public AuthController(UserRepository userRepository, PasswordEncoder passwordEncoder,
+                          JwtService jwtService, TokenRevocationService revocationService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.revocationService = revocationService;
     }
 
     public record LoginRequest(String username, String password) {}
@@ -69,7 +75,17 @@ public class AuthController {
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logout() {
-        return ResponseEntity.ok(Map.of("message", "Logged out successfully"));
+    public ResponseEntity<?> logout(HttpServletRequest request) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            String token = authHeader.substring(7);
+            try {
+                Claims claims = jwtService.parseToken(token);
+                revocationService.revoke(token, claims.getExpiration());
+            } catch (Exception ignored) {
+                // Token already invalid or expired
+            }
+        }
+        return ResponseEntity.ok(Map.of("message", "Logged out and token revoked"));
     }
 }
