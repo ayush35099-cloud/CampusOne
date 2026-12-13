@@ -2,7 +2,8 @@
 
 **Course Code:** 1BAIL306 — OOPs with Java Programming (2025 Scheme, Semester III)  
 **Repository:** https://github.com/ayush35099-cloud/CampusOne  
-**Current Status:** Phase 1, Phase 2, Phase 3, and Phase 4 Complete
+**Current Status:** Phase 1, Phase 2, Phase 3, and Phase 4 Complete  
+**Full Phase 1–4 Documentation:** [DOCS.md](DOCS.md)
 
 CampusOne is a full-stack College ERP and integrated Java Programming Lab learning platform built with **Java 21**, **Spring Boot 3.4.1**, **H2 Embedded Database**, and **React 18 + Vite 6 + Tailwind CSS 3**.
 
