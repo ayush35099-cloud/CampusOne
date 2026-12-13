@@ -3,6 +3,7 @@ import { Loader2, AlertCircle } from 'lucide-react';
 import LoginPage from './components/LoginPage';
 import Layout from './components/Layout';
 import Toast from './components/Toast';
+import PwaStatusBar from './components/PwaStatusBar';
 import StudentDashboard from './components/StudentDashboard';
 import FacultyDashboard from './components/FacultyDashboard';
 import AdminDashboard from './components/AdminDashboard';
@@ -80,7 +81,12 @@ export default function App() {
   }
 
   if (!user) {
-    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+    return (
+      <>
+        <PwaStatusBar />
+        <LoginPage onLoginSuccess={handleLoginSuccess} />
+      </>
+    );
   }
 
   function renderContent() {
@@ -152,16 +158,19 @@ export default function App() {
   }
 
   return (
-    <Layout
-      user={user}
-      activeTab={activeTab}
-      onTabChange={setActiveTab}
-      onLogout={handleLogout}
-      onRefresh={activeTab === 'dashboard' ? () => loadDashboard(user) : undefined}
-      refreshing={loading}
-    >
-      {renderContent()}
-      <Toast toast={toast} onClose={() => setToast(null)} />
-    </Layout>
+    <>
+      <PwaStatusBar />
+      <Layout
+        user={user}
+        activeTab={activeTab}
+        onTabChange={setActiveTab}
+        onLogout={handleLogout}
+        onRefresh={activeTab === 'dashboard' ? () => loadDashboard(user) : undefined}
+        refreshing={loading}
+      >
+        {renderContent()}
+        <Toast toast={toast} onClose={() => setToast(null)} />
+      </Layout>
+    </>
   );
 }

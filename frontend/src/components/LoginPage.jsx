@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { GraduationCap, Lock, User, AlertCircle, Loader2, ShieldCheck } from 'lucide-react';
-import { loginApi, setAuthSession } from '../api/client';
+import { GraduationCap, Lock, User, AlertCircle, Loader2, ShieldCheck, Server } from 'lucide-react';
+import { loginApi, setAuthSession, getApiBaseUrl, setApiBaseUrl } from '../api/client';
 
 const DEMO_ACCOUNTS = [
   { label: 'Student', username: 'student1', password: 'student123', desc: 'Aarav Sharma (1BG25CS001)' },
@@ -13,6 +13,9 @@ export default function LoginPage({ onLoginSuccess }) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [showServerConfig, setShowServerConfig] = useState(false);
+  const [apiBaseInput, setApiBaseInput] = useState(() => getApiBaseUrl());
+  const [serverSaved, setServerSaved] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -156,6 +159,42 @@ export default function LoginPage({ onLoginSuccess }) {
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Configurable Backend Server URL (for Android LAN / Capacitor) */}
+          <div className="mt-5 pt-4 border-t border-slate-100">
+            <button
+              type="button"
+              onClick={() => setShowServerConfig(!showServerConfig)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-forest-900"
+            >
+              <Server className="w-3.5 h-3.5" />
+              {showServerConfig ? 'Hide Backend Server URL' : 'Configure Backend Server URL (Android / LAN)'}
+            </button>
+            {showServerConfig && (
+              <div className="mt-2.5 flex gap-2">
+                <input
+                  type="url"
+                  value={apiBaseInput}
+                  onChange={(e) => {
+                    setApiBaseInput(e.target.value);
+                    setServerSaved(false);
+                  }}
+                  placeholder="Default: same-origin proxy (or http://192.168.x.x:8080)"
+                  className="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setApiBaseUrl(apiBaseInput);
+                    setServerSaved(true);
+                  }}
+                  className="px-3 py-1.5 bg-forest-900 text-white text-xs font-medium rounded-lg hover:bg-forest-800"
+                >
+                  {serverSaved ? 'Saved' : 'Save'}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>

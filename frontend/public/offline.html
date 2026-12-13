@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>CampusOne — Offline</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .badge {
+      display: inline-block;
+      background: #064e3b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.125rem;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    p { font-size: 0.875rem; color: #475569; line-height: 1.5; margin: 0 0 1.5rem; }
+    button {
+      background: #064e3b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #065f46; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">CampusOne</div>
+    <h1>You Are Currently Offline</h1>
+    <p>
+      The CampusOne server cannot be reached right now. Live ERP operations (login, attendance, marks, and submissions) require an active connection to the CampusOne backend.
+    </p>
+    <button onclick="window.location.href='/'">Retry Connection</button>
+  </div>
+</body>
+</html>

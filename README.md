@@ -2,8 +2,8 @@
 
 **Course Code:** 1BAIL306 — OOPs with Java Programming (2025 Scheme, Semester III)  
 **Repository:** https://github.com/ayush35099-cloud/CampusOne  
-**Current Status:** Phase 1, Phase 2, Phase 3, and Phase 4 Complete  
-**Full Phase 1–4 Documentation:** [DOCS.md](DOCS.md)
+**Current Status:** Phase 1, Phase 2, Phase 3, Phase 4, and Phase 5 Complete  
+**Full Phase 1–5 Documentation:** [DOCS.md](DOCS.md)
 
 CampusOne is a full-stack College ERP and integrated Java Programming Lab learning platform built with **Java 21**, **Spring Boot 3.4.1**, **H2 Embedded Database**, and **React 18 + Vite 6 + Tailwind CSS 3**.
 
@@ -62,10 +62,33 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## Android Access & PWA Limitations
+## Android Access, PWA Installation & Capacitor Readiness
 
-- **What works on Android today:** The React UI is responsive with mobile bottom navigation. If your Android phone is on the same local Wi-Fi as your Windows laptop, you can open `http://<YOUR_LAPTOP_LAN_IP>:5173` in Chrome to use the ERP dashboards, view attendance/marks, and browse/copy/download all 12 Java Lab experiments.
-- **Current limitations:** Full **PWA installation** (Web App Manifest, app icons, and Service Worker offline caching for "Add to Home Screen") is **not yet implemented** and is planned for a later phase. Additionally, desktop Swing GUIs (Experiment 9) and local server/console exercises (Experiments 10, 11, and 12) must be executed on your Windows laptop rather than natively inside an Android browser.
+### 1. Browser PWA Installation (Windows & Android)
+- **Local Desktop (Chrome / Edge):** Build and serve the production bundle (`npm run build` then `npx vite preview --port 4173`) or access `http://localhost:4173` — Chrome/Edge treats `localhost` as a secure context and displays the **Install App** prompt (`beforeinstallprompt`).
+- **Android Same-Wi-Fi Access:**
+  1. Find your Windows computer's local IPv4 address by running `ipconfig` in Command Prompt (e.g., `192.168.1.42`).
+  2. Allow inbound TCP ports `8080` (Spring Boot) and `5173`/`4173` (Vite) in **Windows Defender Firewall** on your Private network.
+  3. On your Android phone (connected to the same Wi-Fi), open `http://<YOUR_LAPTOP_IP>:5173` in Chrome.
+  4. On the CampusOne login screen, click **Configure Backend Server URL (Android / LAN)** and enter `http://<YOUR_LAPTOP_IP>:8080`, then click **Save**.
+- **HTTPS Requirement for Android PWA Install:** Android Chrome requires **HTTPS** (or `localhost`) for full Service Worker registration and **Add to Home Screen** standalone PWA installation. Accessing an ordinary `http://192.168.x.x` LAN IP works in the browser, but Chrome will not treat plain HTTP LAN IPs as a secure context for PWA installation unless served over HTTPS (e.g., via a local TLS reverse proxy or HTTPS hosting).
+
+### 2. Offline App Shell vs. Live ERP Operations
+- **Offline App Shell:** `sw.js` precaches `/index.html`, `/offline.html`, `/manifest.webmanifest`, local icons, and static JS/CSS bundles (`campusone-shell-v1`). When offline, `PwaStatusBar` displays an offline banner and navigation falls back to `offline.html` if the app shell is not yet cached.
+- **No Sensitive API Caching:** `/api/` and `/h2-console` requests are **never cached** by the Service Worker. Login, JWTs, attendance, marks, and assignment submissions always require a live backend connection and will never silently fake success offline.
+
+### 3. Capacitor Android Packaging Readiness
+- `frontend/capacitor.config.ts` is configured (`appId: 'edu.campusone.erp'`, `appName: 'CampusOne'`, `webDir: 'dist'`, `server.androidScheme: 'https'`).
+- `@capacitor/core`, `@capacitor/cli`, `@capacitor/android`, and `typescript` are installed and validated with `npx cap doctor`.
+- **Generating an APK (requires Android Studio + Android SDK on Windows):**
+  ```cmd
+  cd C:\Users\ayush\.gemini\antigravity\scratch\campusone\frontend
+  npm run build
+  npx cap add android
+  npx cap sync android
+  npx cap open android
+  ```
+  Build the signed/debug APK inside Android Studio. *(Note: An APK has not been built or tested yet in this environment because Android Studio / Android SDK is not installed.)*
 
 ---
 

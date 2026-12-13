@@ -1,5 +1,28 @@
 const TOKEN_KEY = 'campusone_token';
 const USER_KEY = 'campusone_user';
+const API_BASE_KEY = 'campusone_api_base';
+
+export function getApiBaseUrl() {
+  const saved = localStorage.getItem(API_BASE_KEY);
+  if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
+  const envUrl = import.meta.env.VITE_API_BASE_URL || '';
+  return envUrl.trim().replace(/\/+$/, '');
+}
+
+export function setApiBaseUrl(url) {
+  const cleaned = (url || '').trim().replace(/\/+$/, '');
+  if (!cleaned) {
+    localStorage.removeItem(API_BASE_KEY);
+  } else {
+    localStorage.setItem(API_BASE_KEY, cleaned);
+  }
+}
+
+function buildApiUrl(path) {
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  const base = getApiBaseUrl();
+  return base ? `${base}${path}` : path;
+}
 
 export function getStoredToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -44,7 +67,12 @@ export async function apiFetch(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const response = await fetch(path, { ...options, headers });
+  let response;
+  try {
+    response = await fetch(buildApiUrl(path), { ...options, headers });
+  } catch {
+    throw new Error('Cannot reach CampusOne backend. Verify your network or backend server URL.');
+  }
   const text = await response.text();
   let data = null;
   try {
@@ -186,7 +214,7 @@ export const evaluateSubmission = (submissionId, payload) =>
   });
 export const downloadSubmissionFile = async (submissionId, fileName) => {
   const token = getStoredToken();
-  const res = await fetch(`/api/assignments/submissions/${submissionId}/file`, {
+  const res = await fetch(buildApiUrl(`/api/assignments/submissions/${submissionId}/file`), {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   });
   if (!res.ok) throw new Error(`Download failed (${res.status})`);

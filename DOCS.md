@@ -1,6 +1,6 @@
 # CAMPUSONE
 ## Smart College ERP + Java Lab Learning System
-### Complete Project Documentation – Phase 1 to Phase 4
+### Complete Project Documentation – Phase 1 to Phase 5
 
 ---
 
@@ -294,4 +294,46 @@ Official repository: https://github.com/ayush35099-cloud/CampusOne
 - Swing interactive GUI launch (Exp 9) and external Tomcat Servlet deployment (Exp 12) were verified via compilation only in the automated environment.
 - `TokenRevocationService` stores revoked JWTs in memory for the current JVM process and resets on server restart (tokens still expire via `campusone.jwt.expiration-ms`).
 - No dedicated frontend unit-test runner or ESLint script is configured in `frontend/package.json`.
-- PWA manifest, service worker offline caching, app icons, and Android Add to Home Screen support are planned for **Phase 5**.
+- PWA manifest, service worker offline caching, app icons, and Android Add to Home Screen support are implemented in **Phase 5** (APK generation in Android Studio remains unbuilt until Android SDK is installed).
+
+---
+
+# PHASE 5 – PWA, ANDROID INSTALLATION, OFFLINE SUPPORT AND CAPACITOR READINESS
+
+## 9. Phase 5 Overview
+
+Phase 5 added Progressive Web App (PWA) installability, local icon branding, secure Service Worker caching, an offline fallback page, configurable backend API base URLs, and Capacitor Android packaging readiness.
+
+### 9.1 PWA Manifest & Local Icons
+- **Manifest (`frontend/public/manifest.webmanifest`):**
+  - `name` / `short_name`: `CampusOne`
+  - `description`: `Smart College ERP and Java Lab Learning System`
+  - `display`: `standalone`, `orientation`: `portrait-primary`
+  - `theme_color`: `#064e3b`, `background_color`: `#f8fafc`
+  - `start_url`: `/`, `scope`: `/`
+- **Local PNG Icons (`frontend/public/icons/`):**
+  - `icon-192.png` (192x192), `icon-512.png` (512x512)
+  - `maskable-192.png` (192x192 maskable), `maskable-512.png` (512x512 maskable)
+  - `apple-touch-icon.png` (180x180), `favicon-64.png` (64x64)
+
+### 9.2 Service Worker & Security (`frontend/public/sw.js`)
+- **Precache (`campusone-shell-v1`):** App shell (`/`, `/index.html`), `/offline.html`, `/manifest.webmanifest`, and all local icons.
+- **Navigation Strategy:** Network-first with fallback to cached `/index.html`, then `/offline.html`.
+- **Static Assets:** Cache-first for `/assets/`, `/icons/`, `.js`, `.css`, `.png`, `.svg`, `.webmanifest`.
+- **Security Rules:** `/api/` and `/h2-console` are explicitly bypassed—never cached—so login responses, JWTs, student/faculty data, and assignment files are never stored in shared SW caches.
+- **Controlled Updates:** New Service Workers wait until the user clicks **Reload to Update** in `PwaStatusBar.jsx` (`SKIP_WAITING` message).
+
+### 9.3 Configurable API Base URL & CORS
+- `frontend/src/api/client.js` supports `VITE_API_BASE_URL` and runtime `localStorage` override (`campusone_api_base`) configurable from `LoginPage.jsx` for Android same-Wi-Fi (`http://<LAN_IP>:8080`) or Capacitor packaging.
+- `SecurityConfig.java` CORS allows `http://localhost:*`, `https://localhost`, `https://localhost:*`, `capacitor://localhost`, `http://127.0.0.1:*`, `http://192.168.*.*:*`, and `http://10.*.*.*:*`.
+
+### 9.4 Capacitor Readiness (`frontend/capacitor.config.ts`)
+- Configured `appId: 'edu.campusone.erp'`, `appName: 'CampusOne'`, `webDir: 'dist'`, `server.androidScheme: 'https'`.
+- Installed `@capacitor/core`, `@capacitor/cli`, `@capacitor/android` (9.2.0) and `typescript`; validated with `npx cap doctor`.
+- Native APK build is **NOT TESTED** in this environment (requires Android Studio + Android SDK).
+
+### 9.5 Phase 5 Verification Results
+- **Backend Tests (`mvnw.cmd test -o`):** **15/15 passed** (`0` failures, `0` errors).
+- **Frontend Production Build (`npm run build`):** **Passed** (`vite build`, 2015 modules transformed).
+- **PWA Asset Serving (`vite preview`):** Verified HTTP `200` for `/manifest.webmanifest` (`name=CampusOne`, `display=standalone`, `icons=4`), `/sw.js`, `/offline.html`, and `/icons/icon-192.png`.
+- **Capacitor CLI (`npx cap doctor`):** **Passed** (`9.2.0` installed).
