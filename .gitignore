@@ -1,0 +1,33 @@
+# Backend / Maven / Java
+backend/target/
+*.class
+*.jar
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Local H2 Database
+backend/data/
+*.mv.db
+*.lock.db
+*.trace.db
+
+# Frontend / Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
